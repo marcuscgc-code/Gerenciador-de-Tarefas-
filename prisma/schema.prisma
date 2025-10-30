@@ -1,0 +1,25 @@
+
+//Provider é o prima cliente
+generator client {
+  provider = "prisma-client-js"
+  //não apagar essa linha
+  // ao apagar, o prisma instala o prisma cliente dentro de node_modules
+  // nas novas versoes voce Ñ faz isso mais, é obrigatorio essa linha
+  output   = "../src/generated/prisma"
+}
+//prisma
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+
+model Tasks{
+  //cuid gera uma string aleatorioa
+  id String @id @default(cuid())
+  task String
+  done Boolean
+}
+
+//mandar alteraçoe spro banco de dados
+//npx prisma db push
